@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "i-SOFTZONE Leave Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.accessToken) pm.collectionVariables.set('token', d.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pranay@isoftzone.com\",\n  \"password\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        { "name": "List employees", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/employees" } },
+        { "name": "Search + pagination", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/employees/paged?page=1&limit=5&search=react&sort=salary&order=desc" } },
+        { "name": "Get one employee", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/employees/1" } },
+        { "name": "Departments", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/departments" } },
+        { "name": "Skills", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/skills" } }
+      ]
+    },
+    {
+      "name": "Leaves",
+      "item": [
+        { "name": "Leave types", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/leaves/types" } },
+        { "name": "My balance", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/leaves/balance" } },
+        { "name": "My leaves", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/leaves/my" } },
+        {
+          "name": "Apply leave",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/leaves/apply",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leave_type_id\": 1,\n  \"from_date\": \"2027-01-10\",\n  \"to_date\": \"2027-01-11\",\n  \"reason\": \"Personal work\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        { "name": "Pending leaves", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/leaves/pending" } },
+        {
+          "name": "Approve leave",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/leaves/2/approve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Approved\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "item": [
+        { "name": "All assets", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/assets" } },
+        {
+          "name": "Create asset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/assets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asset_code\": \"LAP-100\",\n  \"asset_name\": \"Lenovo ThinkPad\",\n  \"asset_type\": \"Laptop\",\n  \"purchase_date\": \"2026-12-01\",\n  \"purchase_cost\": 70000\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Assign asset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/assets/1/assign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_id\": 4\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        { "name": "Asset history", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/assets/1/history" } }
+      ]
+    },
+    {
+      "name": "Reports and System",
+      "item": [
+        { "name": "Dashboard stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/dashboard/stats" } },
+        { "name": "HR reports", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/reports" } },
+        { "name": "Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/notifications" } },
+        { "name": "Audit logs", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/audit" } }
+      ]
+    }
+  ]
+}
