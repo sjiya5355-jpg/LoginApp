@@ -5,7 +5,7 @@ const swaggerSpec = {
     version: "1.0.0",
     description: "APIs for employees, leaves, approvals and reports",
   },
-  servers: [{ url: "http://localhost:5000" }],
+  servers: [{ url: "https://loginapp-backend-pbqd.onrender.com/api" }],
   components: {
     securitySchemes: {
       bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },

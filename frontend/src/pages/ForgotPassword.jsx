@@ -8,7 +8,7 @@ function ForgotPassword() {
   const handleSubmit = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/forgot-password",
+        "https://loginapp-backend-pbqd.onrender.com/api/forgot-password",
         { email }
       );
       setMessage(res.data.message);

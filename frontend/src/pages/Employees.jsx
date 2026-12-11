@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import API from '../api'
 import Loader from '../components/Loader'
 
-const IMAGE_BASE = 'http://localhost:5000'
+const IMAGE_BASE = 'https://loginapp-backend-pbqd.onrender.com/api'
 
 function Employees() {
   const navigate = useNavigate()

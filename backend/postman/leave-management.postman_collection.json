@@ -8,7 +8,7 @@
     "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "baseUrl", "value": "https://loginapp-backend-pbqd.onrender.com/api" },
     { "key": "token", "value": "" }
   ],
   "item": [

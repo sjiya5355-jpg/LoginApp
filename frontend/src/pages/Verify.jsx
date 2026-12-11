@@ -14,7 +14,7 @@ function Verify() {
     const verifyEmail = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/auth/verify-email/" + token
+          "https://loginapp-backend-pbqd.onrender.com/api/auth/verify-email/" + token
         );
         setMessage(res.data.message);
       } catch (err) {

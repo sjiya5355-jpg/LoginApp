@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import API from '../api'
 
-const IMAGE_BASE = 'http://localhost:5000'
+const IMAGE_BASE = 'https://loginapp-backend-pbqd.onrender.com/api'
 
 function EmployeeProfile() {
   const navigate = useNavigate()

@@ -50,7 +50,7 @@ Then:
 npx prisma generate
 npm run dev
 ```
-Server runs on `http://localhost:5000`
+Server runs on `https://loginapp-backend-pbqd.onrender.com/api`
 
 ### 2. Frontend
 ```
@@ -66,9 +66,9 @@ Create a PostgreSQL database named `loginapp`, create the tables, and load the s
 ## Useful URLs
 | What | URL |
 |------|-----|
-| Swagger API docs | http://localhost:5000/api-docs |
-| Health check | http://localhost:5000/api/health |
-| Versioned API | http://localhost:5000/api/v1/... |
+| Swagger API docs | https://loginapp-backend-pbqd.onrender.com/api-docs |
+| Health check | https://loginapp-backend-pbqd.onrender.com/api/health |
+| Versioned API | https://loginapp-backend-pbqd.onrender.com/api/v1/... |
 
 ## Roles
 | Role | Can do |
