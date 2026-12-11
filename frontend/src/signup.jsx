@@ -20,7 +20,7 @@ function Signup({ onLogin }) {
 
     try {
       const res = await axios.post(
-        'https://loginapp-backend-pbqd.onrender.com/api/signup',
+        'https://loginapp-backend-pbqd.onrender.com/api/auth/signup',
         form
       )
 
