@@ -1,4 +1,4 @@
-import SignupForm from '../auth/signup'
+import SignupForm from '../signup'
 import { useNavigate } from 'react-router-dom'
 
 function Signup() {
