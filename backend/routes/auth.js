@@ -8,7 +8,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 const authorize = require("../middleware/roleMiddleware");
 
 // ================= SIGNUP =================
-router.post("/auth/signup", async (req, res) => {
+router.post("/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
@@ -42,7 +42,7 @@ router.post("/auth/signup", async (req, res) => {
 });
 
 // ================= LOGIN (gives 2 tokens) =================
-router.post("/auth/login", async (req, res) => {
+router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
