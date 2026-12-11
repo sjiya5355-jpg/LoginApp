@@ -1,9 +1,10 @@
 import axios from 'axios'
 
 const API = axios.create({
-    baseURL: 'http://localhost:5000/api'
+    baseURL: 'https://loginapp-backend-pbqd.onrender.com/api'
 });
-// add the token to every request automatically
+
+// Add token to every request automatically
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -12,4 +13,4 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-export default API 
+export default API;
