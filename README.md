@@ -2,12 +2,24 @@
 
 A full-stack web application to manage employees, leave requests with an approval workflow, company assets, notifications, audit logs and HR reports.
 
+## Live Links
+| What | URL |
+|------|-----|
+| Frontend (Vercel) | https://login-app-two-neon.vercel.app |
+| Backend API (Render) | https://loginapp-backend-pbqd.onrender.com/api |
+| Health check | https://loginapp-backend-pbqd.onrender.com/api/health |
+| Swagger API docs | https://loginapp-backend-pbqd.onrender.com/api-docs |
+| GitHub | https://github.com/sjiya5355-jpg/LoginApp |
+
+> The backend is on Render's free plan, so the first request after a while can take about 50 seconds while the server wakes up.
+
 ## Tech Stack
 - **Frontend:** React (Vite), React Router, Redux Toolkit, Context API, Recharts
 - **Backend:** Node.js, Express, Prisma ORM
-- **Database:** PostgreSQL (views, function, stored procedure, indexes, JSONB)
+- **Database:** PostgreSQL on Neon cloud (views, function, stored procedure, indexes, JSONB)
 - **Security:** JWT (access + refresh tokens), role based access, Helmet, rate limiting, Joi validation
 - **Tools:** Winston logging, node-cache, node-cron, Swagger, Jest + Supertest, Postman, Docker, GitHub Actions
+- **Hosting:** Vercel (frontend), Render (backend), Neon (database)
 
 ## Features
 - **Roles:** Admin, HR, Manager, Employee
@@ -31,7 +43,7 @@ docker-compose.yml
 .github/workflows/ci.yml
 ```
 
-## Getting Started
+## Getting Started (run on your own computer)
 
 ### 1. Backend
 ```
@@ -50,7 +62,7 @@ Then:
 npx prisma generate
 npm run dev
 ```
-Server runs on `https://loginapp-backend-pbqd.onrender.com/api`
+Server runs on `http://localhost:5000/api`
 
 ### 2. Frontend
 ```
@@ -63,12 +75,11 @@ App runs on `http://localhost:5173`
 ### 3. Database
 Create a PostgreSQL database named `loginapp`, create the tables, and load the sample data (departments, users, skills, leaves).
 
-## Useful URLs
-| What | URL |
-|------|-----|
-| Swagger API docs | https://loginapp-backend-pbqd.onrender.com/api-docs |
-| Health check | https://loginapp-backend-pbqd.onrender.com/api/health |
-| Versioned API | https://loginapp-backend-pbqd.onrender.com/api/v1/... |
+## Deployment
+1. **Database:** Neon PostgreSQL. The connection string is set as `DATABASE_URL`.
+2. **Backend:** Render Web Service (build `npm install`, start `npm start`) with environment variables `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`.
+3. **Frontend:** Vercel, connected to the GitHub repo, with API calls pointing to the Render backend.
+4. CORS on the backend allows the Vercel frontend URL.
 
 ## Roles
 | Role | Can do |
@@ -91,14 +102,14 @@ Jest tests cover the validators and the main API behaviour (401, 404, versioned 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main`:
 1. **backend:** install, Prisma generate, tests
 2. **frontend:** install, production build
-3. **deploy:** runs after both pass (placeholder step for now)
+3. **deploy:** runs after both pass (placeholder step; the real deployment happens automatically through Vercel and Render when code is pushed)
 
 ## Docker
 `docker-compose.yml` with Dockerfiles for the backend and frontend is included (PostgreSQL + backend + frontend).
 
 ## Known Limitations
 - Emails are simulated (written to the log) until SMTP details are added in `.env`.
-- The deploy step in CI is a placeholder, there is no live server yet.
+- The backend runs on Render's free plan, so it sleeps after inactivity.
 - Docker files are provided but were not run on the development laptop.
 - The controller / service / repository pattern is fully applied to the Departments module as the reference; other modules use route-level handlers.
 
